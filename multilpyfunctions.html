@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Multiplication Functions</title>
+<style>
+body {
+  background: #172554;
+  color: white;
+  font-family: Arial;
+  text-align: center;
+  padding: 30px;
+}
+.container {
+  background: #1e40af;
+  padding: 25px;
+  border-radius: 15px;
+  max-width: 400px;
+  margin: auto;
+}
+h1 { color: #facc15; }
+input {
+  padding: 12px;
+  width: 80%;
+  margin: 8px;
+  border: none;
+  border-radius: 6px;
+}
+button {
+  background: #facc15;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+button:hover { background: orange; }
+#result {
+  font-size: 25px;
+  color: #86efac;
+  margin: 20px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>Multiplication Machine</h1>
+<p>Enter two numbers below!</p>
+<input id="num1" type="number" placeholder="First number">
+<input id="num2" type="number" placeholder="Second number">
+<br><br>
+<button onclick="multiply()">Multiply</button>
+<button onclick="clearResult()">Clear</button>
+<div id="result">Answer: ?</div>
+<h3>Multiplication Functions</h3>
+<p>Multiply by 2, 5 or 10!</p>
+<button onclick="times(2)">×2</button>
+<button onclick="times(5)">×5</button>
+<button onclick="times(10)">×10</button>
+<p id="extra"></p>
+</div>
+<script>
+function multiply() {
+  let a = Number(document.getElementById("num1").value);
+  let b = Number(document.getElementById("num2").value);
+  if (document.getElementById("num1").value === "" || document.getElementById("num2").value === "") {
+    document.getElementById("result").innerText = "Enter two numbers!";
+    return;
+  }
+  let answer = a * b;
+  document.getElementById("result").innerText = "Answer: " + answer;
+}
+function times(number) {
+  let value = Number(document.getElementById("num1").value);
+  if (document.getElementById("num1").value === "") {
+    document.getElementById("extra").innerText = "Enter a first number!";
+    return;
+  }
+  let answer = value * number;
+  document.getElementById("extra").innerText = value + " × " + number + " = " + answer;
+}
+function clearResult() {
+  document.getElementById("num1").value = "";
+  document.getElementById("num2").value = "";
+  document.getElementById("result").innerText = "Answer: ?";
+  document.getElementById("extra").innerText = "";
+}
+</script>
+</body>
+</html>

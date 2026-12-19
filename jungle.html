@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Jungle Explorer</title>
+<style>
+body {
+    background: #123d20;
+    color: white;
+    text-align: center;
+    font-family: Arial;
+}
+h1 {
+    color: #aaff55;
+    font-size: 40px;
+}
+.box {
+    background: #246b35;
+    padding: 25px;
+    margin: 30px auto;
+    max-width: 450px;
+    border-radius: 15px;
+}
+button {
+    background: #aaff55;
+    padding: 12px;
+    margin: 8px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+}
+button:hover {
+    background: orange;
+}
+#result {
+    font-size: 20px;
+    margin: 20px;
+}
+</style>
+</head>
+<body>
+
+<h1>🌴 JUNGLE EXPLORER 🌴</h1>
+<p>Welcome, brave explorer!</p>
+
+<div class="box">
+<h2>Your Adventure</h2>
+<p>❤️ Health: <span id="health">100</span></p>
+<p>💰 Gold: <span id="gold">0</span></p>
+<p>🎒 Items: <span id="items">0</span></p>
+
+<button onclick="explore()">Explore</button>
+<button onclick="treasure()">Find Treasure</button>
+<button onclick="rest()">Rest</button>
+
+<div id="result">
+Your adventure starts here!
+</div>
+</div>
+
+<script>
+let health = 100;
+let gold = 0;
+let items = 0;
+
+function update() {
+    document.getElementById("health").innerText = health;
+    document.getElementById("gold").innerText = gold;
+    document.getElementById("items").innerText = items;
+}
+
+function explore() {
+    if (health <= 0) {
+        return;
+    }
+
+    let animals = [
+        "🐒 Monkey",
+        "🐅 Tiger",
+        "🐍 Snake",
+        "🦜 Parrot",
+        "🐘 Elephant"
+    ];
+
+    let animal = animals[
+        Math.floor(Math.random() * animals.length)
+    ];
+
+    health -= 10;
+    document.getElementById("result").innerText =
+        "You discovered a " + animal + "!";
+
+    update();
+    checkGame();
+}
+
+function treasure() {
+    if (health <= 0) {
+        return;
+    }
+
+    let found = Math.floor(Math.random() * 100) + 1;
+    gold += found;
+    items++;
+
+    document.getElementById("result").innerText =
+        "💰 You found " + found + " gold!";
+
+    update();
+}
+
+function rest() {
+    if (health <= 0) {
+        return;
+    }
+
+    health = Math.min(100, health + 20);
+
+    document.getElementById("result").innerText =
+        "🌿 You rested and recovered health!";
+
+    update();
+}
+
+function checkGame() {
+    if (health <= 0) {
+        document.getElementById("result").innerText =
+            "Game Over! Your adventure has ended.";
+    }
+}
+
+</script>
+</body>
+</html>
+</body>
+</html>

@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cartoon Character Card</title>
+<style>
+body {
+    background: #e5d5ff;
+    font-family: Arial;
+    text-align: center;
+    padding: 30px;
+}
+.card {
+    background: white;
+    width: 280px;
+    margin: auto;
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 5px 15px #888;
+}
+.avatar {
+    font-size: 100px;
+    background: #ffe08a;
+    border-radius: 50%;
+    padding: 20px;
+}
+h1 {
+    color: #7138a8;
+}
+button {
+    background: #7138a8;
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+button:hover {
+    background: #a56be0;
+}
+.stat {
+    background: #eee5ff;
+    margin: 10px;
+    padding: 10px;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+<div class="avatar" id="avatar">🦸</div>
+<h1 id="name">Captain Zoom</h1>
+<p id="power">Super Speed ⚡</p>
+
+<div class="stat">
+<p>⭐ Level: 25</p>
+<p>💪 Strength: 90</p>
+<p>⚡ Speed: 100</p>
+</div>
+
+<p id="description">
+The fastest hero in Cartoon City!
+</p>
+
+<button onclick="changeHero()">
+Meet Another Hero
+</button>
+</div>
+
+<script>
+let heroes = [
+["🦸","Captain Zoom","Super Speed ⚡"],
+["🧙","Magic Max","Magic Powers ✨"],
+["🤖","Robo Bot","Laser Vision 🔴"],
+["🥷","Shadow Ninja","Super Stealth 🌑"]
+];
+
+function changeHero() {
+let hero = heroes[Math.floor(Math.random()*heroes.length)];
+
+document.getElementById("avatar").innerHTML = hero[0];
+document.getElementById("name").innerHTML = hero[1];
+document.getElementById("power").innerHTML = hero[2];
+document.getElementById("description").innerHTML =
+"An amazing hero ready for adventure!";
+}
+</script>
+
+</body>
+</html>

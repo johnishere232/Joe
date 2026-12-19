@@ -1,0 +1,439 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Little Bean Cafe</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f5f1e8;
+            color: #354b43;
+            transition: 0.3s;
+        }
+
+        header {
+            background: #315e50;
+            color: white;
+            text-align: center;
+            padding: 30px;
+        }
+
+        header h1 {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        nav {
+            background: #23483c;
+            padding: 15px;
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin: 12px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: turquoise;
+        }
+
+        section {
+            padding: 45px 20px;
+            text-align: center;
+        }
+
+        section h2 {
+            color: #43866c;
+            font-size: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 25px;
+            margin: 15px auto;
+            max-width: 600px;
+            border-radius: 15px;
+            box-shadow: 0 3px 10px #0001;
+        }
+
+        button {
+            background: #5b9b7e;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #315e50;
+        }
+
+        input, select {
+            padding: 12px;
+            margin: 8px;
+            border: 1px solid #aaa;
+            border-radius: 6px;
+            width: 80%;
+            max-width: 300px;
+        }
+
+        /* STORY TIMELINE */
+
+        .timeline {
+            max-width: 600px;
+            margin: 35px auto;
+            border-left: 4px solid #5b9b7e;
+            padding-left: 25px;
+            text-align: left;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -36px;
+            top: 8px;
+            width: 18px;
+            height: 18px;
+            background: #5b9b7e;
+            border: 3px solid #f5f1e8;
+            border-radius: 50%;
+        }
+
+        .year {
+            color: #5b9b7e;
+            font-size: 23px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .timeline-card {
+            background: white;
+            padding: 18px;
+            border-radius: 12px;
+            box-shadow: 0 3px 10px #0002;
+        }
+
+        footer {
+            background: #315e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        /* NIGHT MODE */
+
+        .dark {
+            background: #17251f;
+            color: white;
+        }
+
+        .dark section h2 {
+            color: #79cba7;
+        }
+
+        .dark .card,
+        .dark .timeline-card {
+            background: #263b32;
+            color: white;
+        }
+
+        .dark .timeline-item::before {
+            border-color: #17251f;
+        }
+
+        .dark input,
+        .dark select {
+            background: #354b43;
+            color: white;
+            border-color: #5b9b7e;
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                display: inline-block;
+                margin: 8px;
+            }
+
+            header h1 {
+                font-size: 30px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+
+    <header>
+        <h1>☕ Little Bean Cafe</h1>
+        <p>Small Beans, Big Dreams!</p>
+    </header>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+        <a href="#launch">Launch Day</a>
+        <a href="#menu">Menu</a>
+        <a href="#order">Order Form</a>
+        <a href="#story">Our Story</a>
+        <button onclick="toggleDark()" id="themeBtn">
+            🌙 Night Mode
+        </button>
+    </nav>
+
+    <!-- SECTION 1: LAUNCH DAY -->
+
+    <section id="launch">
+        <h2>🎉 Launch Day!</h2>
+
+        <div class="card">
+            <h3>Welcome to Little Bean Cafe!</h3>
+
+            <p>
+                Come celebrate our journey and enjoy delicious
+                coffee, tasty treats and a friendly atmosphere.
+            </p>
+
+            <h3>Five Stores, One Big Dream!</h3>
+
+            <p>
+                Thank you for being part of our amazing journey.
+            </p>
+        </div>
+    </section>
+
+    <!-- SECTION 2: MENU -->
+
+    <section id="menu">
+        <h2>🍰 Our Menu</h2>
+
+        <div class="card">
+            <h3>☕ Drinks</h3>
+
+            <p>Cappuccino - $5</p>
+            <p>Latte - $5</p>
+            <p>Hot Chocolate - $4</p>
+            <p>Iced Coffee - $6</p>
+
+            <h3>🥐 Food</h3>
+
+            <p>Croissant - $4</p>
+            <p>Chocolate Cookie - $3</p>
+            <p>Sandwich - $8</p>
+            <p>Chocolate Cake - $6</p>
+        </div>
+    </section>
+
+    <!-- SECTION 3: ORDER FORM -->
+
+    <section id="order">
+        <h2>🛍️ Order Form</h2>
+
+        <div class="card">
+
+            <form onsubmit="placeOrder(event)">
+
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Your Name"
+                    required
+                >
+
+                <br>
+
+                <select id="item">
+                    <option value="Cappuccino">Cappuccino</option>
+                    <option value="Latte">Latte</option>
+                    <option value="Hot Chocolate">Hot Chocolate</option>
+                    <option value="Iced Coffee">Iced Coffee</option>
+                    <option value="Croissant">Croissant</option>
+                    <option value="Chocolate Cookie">Chocolate Cookie</option>
+                    <option value="Sandwich">Sandwich</option>
+                    <option value="Chocolate Cake">Chocolate Cake</option>
+                </select>
+
+                <br>
+
+                <input
+                    type="number"
+                    id="quantity"
+                    min="1"
+                    max="20"
+                    value="1"
+                    required
+                >
+
+                <br>
+
+                <button type="submit">Place Order</button>
+
+            </form>
+
+            <p id="message"></p>
+
+        </div>
+    </section>
+
+    <!-- SECTION 4: OUR STORY TIMELINE -->
+
+    <section id="story">
+
+        <h2>📖 Our Journey</h2>
+
+        <p>From a small dream to five amazing stores!</p>
+
+        <div class="timeline">
+
+            <div class="timeline-item">
+
+                <div class="year">2021</div>
+
+                <div class="timeline-card">
+                    <h3>🌱 The Beginning</h3>
+
+                    <p>
+                        We started making coffee in 2021
+                        with a small dream and a big passion.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <div class="year">2023</div>
+
+                <div class="timeline-card">
+                    <h3>☕ Our First Cafe</h3>
+
+                    <p>
+                        Our little coffee business grew
+                        into a real cafe!
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <div class="year">2024</div>
+
+                <div class="timeline-card">
+                    <h3>📉 A Difficult Year</h3>
+
+                    <p>
+                        We went bankrupt, but our dream
+                        wasn't over.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <div class="year">2025</div>
+
+                <div class="timeline-card">
+                    <h3>🚀 The Comeback</h3>
+
+                    <p>
+                        We returned stronger and started
+                        rebuilding Little Bean Cafe.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="timeline-item">
+
+                <div class="year">2026</div>
+
+                <div class="timeline-card">
+                    <h3>🏆 Five Stores!</h3>
+
+                    <p>
+                        We grew to five stores and made
+                        our little dream a huge success!
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+
+    <footer>
+        <h3>☕ Little Bean Cafe</h3>
+        <p>Small Beans, Big Dreams!</p>
+        <p>© 2026 Little Bean Cafe</p>
+    </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        // NIGHT MODE
+
+        function toggleDark() {
+
+            document.body.classList.toggle("dark");
+
+            let button = document.getElementById("themeBtn");
+
+            if (document.body.classList.contains("dark")) {
+                button.innerText = "☀️ Light Mode";
+            } else {
+                button.innerText = "🌙 Night Mode";
+            }
+
+        }
+
+        // ORDER FORM
+
+        function placeOrder(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+            let item = document.getElementById("item").value;
+            let quantity = document.getElementById("quantity").value;
+
+            document.getElementById("message").innerText =
+                "Thank you " + name +
+                "! Your order of " + quantity +
+                " " + item + "(s) has been received! ☕";
+
+        }
+
+    </script>
+
+</body>
+</html>
